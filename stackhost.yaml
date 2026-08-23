@@ -1,0 +1,24 @@
+# StackHost configuration file
+# Version: 2.0.0
+
+user:
+  name: kanezikii           # 您的平台用户名
+  github: kanezikii    # 您的 GitHub 用户名
+
+runtime:
+  image: node:22                # 推荐使用 Node.js LTS 版本（如 node:20 或 node:22-slim）
+
+commands:
+  package: ""                   # 如果不需要额外的系统级 apt 软件库，留空或不写即可
+  build:
+    - npm install                    # npm ci 生产环境安装依赖（比 npm install 更稳定干净）
+  start: "npm start"            # 或者写 "node app.js" / "node index.js"
+
+repository:
+  branch: main                  # 要部署的代码分支
+  auto_deploy: true             # 是否开启代码 Push 后自动触发部署
+
+env:
+  - NODE_ENV: production
+  - PORT: 3000
+  - DATABASE_URL: mongodb+srv://user:pass@cluster.mongodb.net/dbname
